@@ -1,0 +1,100 @@
+# =============================================================================
+# LILLY AI - logging configuration (logging.config.dictConfig schema)
+#
+# `filename` values below are relative to the project root and are resolved
+# to absolute paths (LOGS_DIR from config/constants.py) at load time by
+# utils.logger.setup_logging(), which is the single place in the codebase
+# permitted to call `logging.config.dictConfig`. This file is intentionally
+# framework-agnostic data - it has no knowledge of the project's absolute
+# install location.
+# =============================================================================
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  standard:
+    format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+  detailed:
+    format: "%(asctime)s | %(levelname)-8s | %(name)s | %(filename)s:%(lineno)d | %(funcName)s | %(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: standard
+    stream: ext://sys.stdout
+
+  file:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: detailed
+    filename: logs/lilly.log
+    maxBytes: 10485760 # 10 MiB
+    backupCount: 5
+    encoding: utf8
+
+  error_file:
+    class: logging.handlers.RotatingFileHandler
+    level: ERROR
+    formatter: detailed
+    filename: logs/lilly_error.log
+    maxBytes: 10485760 # 10 MiB
+    backupCount: 5
+    encoding: utf8
+
+loggers:
+  lilly:
+    level: DEBUG
+    handlers: [console, file, error_file]
+    propagate: false
+
+  lilly.core:
+    level: DEBUG
+    propagate: true
+  lilly.speech:
+    level: DEBUG
+    propagate: true
+  lilly.brain:
+    level: DEBUG
+    propagate: true
+  lilly.memory:
+    level: DEBUG
+    propagate: true
+  lilly.vision:
+    level: DEBUG
+    propagate: true
+  lilly.screen:
+    level: DEBUG
+    propagate: true
+  lilly.automation:
+    level: DEBUG
+    propagate: true
+  lilly.system:
+    level: DEBUG
+    propagate: true
+  lilly.skills:
+    level: DEBUG
+    propagate: true
+  lilly.gui:
+    level: DEBUG
+    propagate: true
+  lilly.api:
+    level: DEBUG
+    propagate: true
+
+  # Third-party libraries are noisy at DEBUG; keep them quieter by default.
+  urllib3:
+    level: WARNING
+    propagate: true
+  httpx:
+    level: WARNING
+    propagate: true
+  chromadb:
+    level: WARNING
+    propagate: true
+
+root:
+  level: WARNING
+  handlers: [console]

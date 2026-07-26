@@ -1,0 +1,118 @@
+# =============================================================================
+# LILLY AI - default application settings
+#
+# Loaded by config/config.py as the lowest-precedence source of truth.
+# Precedence order (highest wins): explicit kwargs > environment variables >
+# .env file > this file > built-in Pydantic model defaults.
+#
+# Secrets (API keys, JWT secret, master key) do NOT belong in this file -
+# put them in `.env`. This file is safe to commit to version control.
+# =============================================================================
+
+app:
+  name: "Lilly AI"
+  version: "0.1.0"
+  environment: "development"
+  debug: false
+  timezone: "UTC"
+
+speech:
+  wake_word:
+    enabled: true
+    keyword: "hey lilly"
+    sensitivity: 0.6
+  stt:
+    engine: "faster-whisper"
+    model_size: "small"
+    language: "en"
+    auto_detect_language: true
+    device: "cpu"
+    compute_type: "int8"
+  tts:
+    engine: "piper"
+    voice: "en_US-lessac-medium"
+    voices_by_language:
+      en: "en_US-lessac-medium"
+      ta: "ta_IN-Valluvar-medium"
+    speaking_rate: 1.0
+    streaming: true
+    interruptible: true
+  supported_languages: ["en", "ta"]
+  default_language: "en"
+  sample_rate: 16000
+  channels: 1
+  vad_aggressiveness: 2
+
+brain:
+  default_provider: "ollama"
+  fallback_providers: ["openai", "claude"]
+  max_tokens: 4096
+  temperature: 0.7
+  request_timeout_seconds: 30
+  max_retries: 3
+
+memory:
+  embedding_model: "all-MiniLM-L6-v2"
+  max_conversation_history: 50
+  semantic_search_top_k: 5
+
+vision:
+  enabled: true
+  camera_index: 0
+  frame_width: 1280
+  frame_height: 720
+  fps: 15
+  face_recognition_enabled: true
+  object_detection_model: "yolov8n.pt"
+  detection_confidence: 0.5
+
+screen:
+  enabled: true
+  screenshot_format: "png"
+  ocr_language: "eng"
+  max_capture_fps: 2
+
+automation:
+  enabled: true
+  mouse_move_duration_seconds: 0.2
+  keyboard_typing_interval_seconds: 0.02
+  browser_engine: "chromium"
+  headless_browser: false
+  require_confirmation_for_dangerous_actions: true
+
+system_monitor:
+  poll_interval_seconds: 2.0
+  cpu_alert_threshold_percent: 90.0
+  ram_alert_threshold_percent: 90.0
+  battery_alert_threshold_percent: 15.0
+  disk_alert_threshold_percent: 90.0
+
+gui:
+  enabled: true
+  theme: "dark-glass"
+  always_on_top: false
+  start_minimized: false
+  show_camera_preview: true
+
+api:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8765
+  jwt_expiry_minutes: 60
+  cors_origins: ["http://localhost"]
+
+security:
+  permission_level_default: "standard"
+  dangerous_command_confirmation: true
+  allowed_shell_commands: []
+  blocked_shell_commands:
+    - "rm -rf /"
+    - "mkfs"
+    - ":(){ :|:& };:"
+
+plugins:
+  enabled: true
+  hot_reload: true
+
+logging:
+  level: "INFO"

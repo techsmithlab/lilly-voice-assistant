@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lilly-ai"
+version = "0.1.0"
+description = "A real-time, locally-first AI operating system assistant for Ubuntu 24.04 LTS."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Lilly AI Contributors" }]
+keywords = ["ai", "assistant", "voice", "automation", "linux", "jarvis"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: POSIX :: Linux",
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = [
+    "config*",
+    "core*",
+    "speech*",
+    "brain*",
+    "memory*",
+    "vision*",
+    "screen*",
+    "automation*",
+    "system*",
+    "skills*",
+    "plugins*",
+    "gui*",
+    "api*",
+    "utils*",
+]
+
+# -----------------------------------------------------------------------------
+# Formatting / Linting / Typing
+# -----------------------------------------------------------------------------
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = [
+    "config", "core", "speech", "brain", "memory", "vision", "screen",
+    "automation", "system", "skills", "plugins", "gui", "api", "utils", "tests",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+namespace_packages = true
+explicit_package_bases = true
+exclude = ["tests/", "build/", ".venv/"]
+
+# -----------------------------------------------------------------------------
+# Testing
+# -----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q --strict-markers --cov=. --cov-report=term-missing"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "unit: fast, isolated unit tests",
+    "integration: tests that touch real subsystems (audio, camera, LLM, etc.)",
+]
+
+[tool.coverage.run]
+branch = true
+omit = ["tests/*", "*/__init__.py"]
